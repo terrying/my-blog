@@ -1,0 +1,588 @@
+---
+title: 'Nuclei POC 精选分析 - 2026-11-30'
+date: '2026-11-30'
+tags: ['Nuclei', 'POC分析', '漏洞扫描', '威胁情报']
+draft: false
+summary: '从 69 个模板更新中精选分析 30 个高价值 POC，发现 20 个高风险漏洞'
+authors: ['default']
+category: 'security-intel'
+---
+
+# Nuclei POC 精选分析 - 2026-11-30
+
+## 📊 智能筛选概况
+
+- **发现变更**: 69 个模板更新
+- **精选分析**: 30 个高价值 POC  
+- **智能跳过**: 39 个低优先级模板
+- **高风险漏洞**: 20 个
+- **主要类别**: CVE漏洞(21), 其他(8), 配置错误(1)
+
+> 💡 **智能筛选说明**: 系统自动优先分析 CVE 漏洞、高危漏洞和新增模板，跳过低价值的技术识别类模板，确保高效利用 API 资源。
+
+### 严重程度分布
+
+- 🔴 **严重**: 13 个
+- 🟠 **高危**: 7 个
+- 🟡 **中危**: 10 个
+
+## 🔍 重点漏洞分析
+
+
+### Arize Phoenix 13.0.0 - 15.6.x - Format String Injection
+
+- **漏洞ID**: `CVE-2026-53998`
+- **CVE**: `CVE-2026-53998` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00658 (percentile 0.46296) @ 2026-11-29
+
+**描述**: Arize Phoenix 13.0.0 before 15.7.0 contains a format string injection caused by the unauthenticated applyChatTemplate GraphQL query passing user templates to Python str.format, letting attackers read environment variables and internal module state.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-53998
+
+**参考链接**: 
+- [参考资料](https://github.com/Arize-ai/phoenix/security/advisories/GHSA-gfv3-m769-5xm3)
+- [参考资料](https://github.com/Arize-ai/phoenix/commit/e7224a685589f2ffae1fefcc68ff210bd6ad28b8)
+- [参考资料](https://github.com/Arize-ai/phoenix/pull/13197)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-53998)
+
+---
+
+
+### Daptin &lt;&#x3D; 0.12.29 - SQL Injection
+
+- **漏洞ID**: `CVE-2026-77367`
+- **CVE**: `CVE-2026-77367` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00681 (percentile 0.47614) @ 2026-11-29
+
+**描述**: Daptin 0.12.29 and earlier contains an unauthenticated SQL injection in the sort query parameter of the generic entity list endpoint (GET /api/&lt;entity&gt;). PaginatedFindAllWithoutFilters passes each sort value to goqu.I() without checking that the column exists, and the backtick quote character is not escaped, so a backtick in sort closes the identifier and the rest of the value is parsed as SQL.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-77367
+
+**参考链接**: 
+- [参考资料](https://github.com/daptin/daptin/security/advisories/GHSA-hq2p-f2vj-v3cm)
+- [参考资料](https://github.com/daptin/daptin/commit/b0bcc1318832b9055781f032853ef9d2264652cf)
+- [参考资料](https://github.com/daptin/daptin/releases/tag/v0.12.30)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-77367)
+
+---
+
+
+### RegistrationMagic &lt;&#x3D; 6.0.7.1 - Privilege Escalation
+
+- **漏洞ID**: `CVE-2025-15403`
+- **CVE**: `CVE-2025-15403` (2025)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.02476 (percentile 0.85297) @ 2026-11-29
+
+**描述**: RegistrationMagic WordPress plugin &lt;&#x3D; 6.0.7.1 contains a privilege escalation caused by improper access control in &#x27;add_menu&#x27; via &#x27;rm_user_exists&#x27; AJAX action, letting unauthenticated attackers manipulate admin menu capabilities, exploit requires subscriber user for further escalation.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-15403
+
+**参考链接**: 
+- [参考资料](https://github.com/Nxploited/CVE-2025-15403)
+- [参考资料](https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/registrationmagic/)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-15403)
+
+---
+
+
+### Recover WooCommerce Cart Abandonment, Newsletter, Email Marketing, Marketing Automation By FunnelKit - Broken Access Control
+
+- **漏洞ID**: `CVE-2025-1562`
+- **CVE**: `CVE-2025-1562` (2025)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.03701 (percentile 0.90531) @ 2026-11-29
+
+**描述**: The Recover WooCommerce Cart Abandonment, Newsletter, Email Marketing, Marketing Automation By FunnelKit plugin for WordPress is vulnerable to unauthorized arbitrary plugin installation due to a missing capability check on the install_or_activate_addon_plugins() function and a weak nonce hash in all versions up to, and including, 3.5.3. This makes it possible for unauthenticated attackers to install arbitrary plugins on the site that can be leveraged to further infect a vulnerable site.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-1562
+
+**参考链接**: 
+- [参考资料](https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/wp-marketing-automations/recover-woocommerce-cart-abandonment-newsletter-email-marketing-marketing-automation-by-funnelkit-353-missing-authorization-to-unauthenticated-arbitrary-plugin-installation)
+- [参考资料](https://www.wiz.io/vulnerability-database/cve/cve-2025-1562)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-1562)
+
+---
+
+
+### Joomla! JCE extension &lt; 2.9.99.5 unauthenticated RCE
+
+- **漏洞ID**: `CVE-2026-48907`
+- **CVE**: `CVE-2026-48907` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: Joomla 站点
+- **预估影响**: 数千个
+- **EPSS**: 0.1619 (percentile 0.97564) @ 2026-11-29
+
+**描述**: Joomla JCE editor extension contains an unrestricted file upload vulnerability caused by allowing unauthenticated users to create new editor profiles, letting attackers upload and execute PHP code remotely, exploit requires no authentication.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-48907
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-48907)
+- [参考资料](https://github.com/advisories/GHSA-c3f5-4g7f-qjqj)
+- [参考资料](https://www.joomlacontenteditor.net/support/changelog/editor)
+- [参考资料](https://github.com/ywh-jfellus/CVE-2026-48907)
+
+---
+
+
+### RegistrationMagic &lt;&#x3D; 6.0.7.1 - Privilege Escalation
+
+- **漏洞ID**: `CVE-2025-15403`
+- **CVE**: `CVE-2025-15403` (2025)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.02476 (percentile 0.85297) @ 2026-11-29
+
+**描述**: RegistrationMagic WordPress plugin &lt;&#x3D; 6.0.7.1 contains a privilege escalation caused by improper access control in &#x27;add_menu&#x27; via &#x27;rm_user_exists&#x27; AJAX action, letting unauthenticated attackers manipulate admin menu capabilities, exploit requires subscriber user for further escalation.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-15403
+
+**参考链接**: 
+- [参考资料](https://github.com/Nxploited/CVE-2025-15403)
+- [参考资料](https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/registrationmagic/)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-15403)
+
+---
+
+
+### Recover WooCommerce Cart Abandonment, Newsletter, Email Marketing, Marketing Automation By FunnelKit - Broken Access Control
+
+- **漏洞ID**: `CVE-2025-1562`
+- **CVE**: `CVE-2025-1562` (2025)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.03701 (percentile 0.90531) @ 2026-11-29
+
+**描述**: The Recover WooCommerce Cart Abandonment, Newsletter, Email Marketing, Marketing Automation By FunnelKit plugin for WordPress is vulnerable to unauthorized arbitrary plugin installation due to a missing capability check on the install_or_activate_addon_plugins() function and a weak nonce hash in all versions up to, and including, 3.5.3. This makes it possible for unauthenticated attackers to install arbitrary plugins on the site that can be leveraged to further infect a vulnerable site.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-1562
+
+**参考链接**: 
+- [参考资料](https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/wp-marketing-automations/recover-woocommerce-cart-abandonment-newsletter-email-marketing-marketing-automation-by-funnelkit-353-missing-authorization-to-unauthenticated-arbitrary-plugin-installation)
+- [参考资料](https://www.wiz.io/vulnerability-database/cve/cve-2025-1562)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-1562)
+
+---
+
+
+### Joomla! JCE extension &lt; 2.9.99.5 unauthenticated RCE
+
+- **漏洞ID**: `CVE-2026-48907`
+- **CVE**: `CVE-2026-48907` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: Joomla 站点
+- **预估影响**: 数千个
+- **EPSS**: 0.1619 (percentile 0.97564) @ 2026-11-29
+
+**描述**: Joomla JCE editor extension contains an unrestricted file upload vulnerability caused by allowing unauthenticated users to create new editor profiles, letting attackers upload and execute PHP code remotely, exploit requires no authentication.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-48907
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-48907)
+- [参考资料](https://github.com/advisories/GHSA-c3f5-4g7f-qjqj)
+- [参考资料](https://www.joomlacontenteditor.net/support/changelog/editor)
+- [参考资料](https://github.com/ywh-jfellus/CVE-2026-48907)
+
+---
+
+
+### Arize Phoenix 13.0.0 - 15.6.x - Format String Injection
+
+- **漏洞ID**: `CVE-2026-53998`
+- **CVE**: `CVE-2026-53998` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00658 (percentile 0.46296) @ 2026-11-29
+
+**描述**: Arize Phoenix 13.0.0 before 15.7.0 contains a format string injection caused by the unauthenticated applyChatTemplate GraphQL query passing user templates to Python str.format, letting attackers read environment variables and internal module state.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-53998
+
+**参考链接**: 
+- [参考资料](https://github.com/Arize-ai/phoenix/security/advisories/GHSA-gfv3-m769-5xm3)
+- [参考资料](https://github.com/Arize-ai/phoenix/commit/e7224a685589f2ffae1fefcc68ff210bd6ad28b8)
+- [参考资料](https://github.com/Arize-ai/phoenix/pull/13197)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-53998)
+
+---
+
+
+### Daptin &lt;&#x3D; 0.12.29 - SQL Injection
+
+- **漏洞ID**: `CVE-2026-77367`
+- **CVE**: `CVE-2026-77367` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00681 (percentile 0.47614) @ 2026-11-29
+
+**描述**: Daptin 0.12.29 and earlier contains an unauthenticated SQL injection in the sort query parameter of the generic entity list endpoint (GET /api/&lt;entity&gt;). PaginatedFindAllWithoutFilters passes each sort value to goqu.I() without checking that the column exists, and the backtick quote character is not escaped, so a backtick in sort closes the identifier and the rest of the value is parsed as SQL.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-77367
+
+**参考链接**: 
+- [参考资料](https://github.com/daptin/daptin/security/advisories/GHSA-hq2p-f2vj-v3cm)
+- [参考资料](https://github.com/daptin/daptin/commit/b0bcc1318832b9055781f032853ef9d2264652cf)
+- [参考资料](https://github.com/daptin/daptin/releases/tag/v0.12.30)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-77367)
+
+---
+
+
+### Arize Phoenix 13.0.0 - 15.6.x - Format String Injection
+
+- **漏洞ID**: `CVE-2026-53998`
+- **CVE**: `CVE-2026-53998` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00658 (percentile 0.46296) @ 2026-11-29
+
+**描述**: Arize Phoenix 13.0.0 before 15.7.0 contains a format string injection caused by the unauthenticated applyChatTemplate GraphQL query passing user templates to Python str.format, letting attackers read environment variables and internal module state.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-53998
+
+**参考链接**: 
+- [参考资料](https://github.com/Arize-ai/phoenix/security/advisories/GHSA-gfv3-m769-5xm3)
+- [参考资料](https://github.com/Arize-ai/phoenix/commit/e7224a685589f2ffae1fefcc68ff210bd6ad28b8)
+- [参考资料](https://github.com/Arize-ai/phoenix/pull/13197)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-53998)
+
+---
+
+
+### pREST &lt; 1.5.4 - SQL Injection Via Authentication Bypass
+
+- **漏洞ID**: `prest-sqli-auth-bypass`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: An authentication bypass vulnerability was introduced by changing the JWT whitelist configuration to use a regex pattern, allowing unauthorized access to any path containing /auth and leading to SQL Injection.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-wm25-j4gw-6vr3)
+
+---
+
+
+### pREST &lt; 1.5.4 - SQL Injection Via Authentication Bypass
+
+- **漏洞ID**: `prest-sqli-auth-bypass`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: An authentication bypass vulnerability was introduced by changing the JWT whitelist configuration to use a regex pattern, allowing unauthorized access to any path containing /auth and leading to SQL Injection.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-wm25-j4gw-6vr3)
+
+---
+
+
+### NocoBase - SQL Injection
+
+- **漏洞ID**: `CVE-2026-41640`
+- **CVE**: `CVE-2026-41640` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.02423 (percentile 0.84944) @ 2026-11-29
+
+**描述**: NocoBase versions prior to 2.0.39 contain a SQL injection vulnerability in the @nocobase/database package. The queryParentSQL function in eager-loading-tree.ts constructs a recursive CTE query by directly concatenating user-controlled primary key values into the SQL WHERE IN clause without parameterization. An authenticated attacker with record creation permissions on a tree collection with string-type primary keys can inject arbitrary SQL via crafted record identifiers, enabling full database compromise including data exfiltration and modification.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-41640
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-4948-f92q-f432)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-41640)
+
+---
+
+
+### NocoBase - SQL Injection
+
+- **漏洞ID**: `CVE-2026-41641`
+- **CVE**: `CVE-2026-41641` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.02369 (percentile 0.84569) @ 2026-11-29
+
+**描述**: NocoBase @nocobase/plugin-collection-sql versions prior to 2.0.39 are vulnerable to SQL injection via the sqlCollection:update endpoint. The checkSQL() function, which blocks dangerous SQL keywords and ensures only SELECT statements are allowed, is not called during collection updates.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-41641
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-wrwh-c28m-9jjh)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-41641)
+
+---
+
+
+### NocoBase - SQL Injection
+
+- **漏洞ID**: `CVE-2026-41640`
+- **CVE**: `CVE-2026-41640` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.02423 (percentile 0.84944) @ 2026-11-29
+
+**描述**: NocoBase versions prior to 2.0.39 contain a SQL injection vulnerability in the @nocobase/database package. The queryParentSQL function in eager-loading-tree.ts constructs a recursive CTE query by directly concatenating user-controlled primary key values into the SQL WHERE IN clause without parameterization. An authenticated attacker with record creation permissions on a tree collection with string-type primary keys can inject arbitrary SQL via crafted record identifiers, enabling full database compromise including data exfiltration and modification.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-41640
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-4948-f92q-f432)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-41640)
+
+---
+
+
+### NocoBase - SQL Injection
+
+- **漏洞ID**: `CVE-2026-41641`
+- **CVE**: `CVE-2026-41641` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.02369 (percentile 0.84569) @ 2026-11-29
+
+**描述**: NocoBase @nocobase/plugin-collection-sql versions prior to 2.0.39 are vulnerable to SQL injection via the sqlCollection:update endpoint. The checkSQL() function, which blocks dangerous SQL keywords and ensures only SELECT statements are allowed, is not called during collection updates.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-41641
+
+**参考链接**: 
+- [参考资料](https://github.com/advisories/GHSA-wrwh-c28m-9jjh)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-41641)
+
+---
+
+
+### Xhibiter NFT Marketplace 1.10.2 - SQL Injection
+
+- **漏洞ID**: `xhibiter-nft-sqli`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+
+
+**描述**: The Xhibiter NFT Marketplace version 1.10.2 is vulnerable to a SQL Injection vulnerability. This allows an attacker to manipulate SQL queries by injecting malicious SQL code through vulnerable input fields.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://www.exploit-db.com/exploits/52060)
+- [参考资料](https://blog.securelayer7.net/sql-injection-vulnerability-in-xhibiter-nft-marketplace/)
+- [参考资料](https://x.com/ExploitDB/status/1807782485549560196)
+
+---
+
+
+### Xhibiter NFT Marketplace 1.10.2 - SQL Injection
+
+- **漏洞ID**: `xhibiter-nft-sqli`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+
+
+**描述**: The Xhibiter NFT Marketplace version 1.10.2 is vulnerable to a SQL Injection vulnerability. This allows an attacker to manipulate SQL queries by injecting malicious SQL code through vulnerable input fields.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://www.exploit-db.com/exploits/52060)
+- [参考资料](https://blog.securelayer7.net/sql-injection-vulnerability-in-xhibiter-nft-marketplace/)
+- [参考资料](https://x.com/ExploitDB/status/1807782485549560196)
+
+---
+
+
+### Home Assistant - Installer Exposure
+
+- **漏洞ID**: `home-assistant-installer`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 高风险 (4/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: Home Assistant contains an installer exposure caused by the onboarding API accepting a new owner account without authentication until the first user is created, letting remote attackers become the owner and take full control of the smart home and its connected devices.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/home-assistant/core/blob/2026.11.2/homeassistant/components/onboarding/views.py)
+- [参考资料](https://www.home-assistant.io/getting-started/onboarding/)
+- [参考资料](https://www.home-assistant.io/installation/linux)
+
+---
+
+
+## 📋 完整模板列表
+
+| 模板名称 | 严重程度 | 类别 | 影响资产 | EPSS | 风险评分 |
+|---------|---------|------|---------|------|---------|
+| Arize Phoenix 13.0.0 - 15.6.x - Format String Inje | 🔴 critical | CVE漏洞 | 通用 | 0.0066 | 5/5 |
+| Daptin &lt;&#x3D; 0.12.29 - SQL Injection | 🔴 critical | CVE漏洞 | 通用 | 0.0068 | 5/5 |
+| RegistrationMagic &lt;&#x3D; 6.0.7.1 - Privilege E | 🔴 critical | CVE漏洞 | WordPress 站点 | 0.0248 | 5/5 |
+| Recover WooCommerce Cart Abandonment, Newsletter,  | 🔴 critical | CVE漏洞 | WordPress 站点 | 0.0370 | 5/5 |
+| Joomla! JCE extension &lt; 2.9.99.5 unauthenticate | 🔴 critical | CVE漏洞 | Joomla 站点 | 0.1619 | 5/5 |
+| RegistrationMagic &lt;&#x3D; 6.0.7.1 - Privilege E | 🔴 critical | CVE漏洞 | WordPress 站点 | 0.0248 | 5/5 |
+| Recover WooCommerce Cart Abandonment, Newsletter,  | 🔴 critical | CVE漏洞 | WordPress 站点 | 0.0370 | 5/5 |
+| Joomla! JCE extension &lt; 2.9.99.5 unauthenticate | 🔴 critical | CVE漏洞 | Joomla 站点 | 0.1619 | 5/5 |
+| Arize Phoenix 13.0.0 - 15.6.x - Format String Inje | 🔴 critical | CVE漏洞 | 通用 | 0.0066 | 5/5 |
+| Daptin &lt;&#x3D; 0.12.29 - SQL Injection | 🔴 critical | CVE漏洞 | 通用 | 0.0068 | 5/5 |
+| Arize Phoenix 13.0.0 - 15.6.x - Format String Inje | 🔴 critical | CVE漏洞 | 通用 | 0.0066 | 5/5 |
+| pREST &lt; 1.5.4 - SQL Injection Via Authenticatio | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| pREST &lt; 1.5.4 - SQL Injection Via Authenticatio | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| NocoBase - SQL Injection | 🟠 high | CVE漏洞 | 通用 | 0.0242 | 4.5/5 |
+| NocoBase - SQL Injection | 🟠 high | CVE漏洞 | 通用 | 0.0237 | 4.5/5 |
+| NocoBase - SQL Injection | 🟠 high | CVE漏洞 | 通用 | 0.0242 | 4.5/5 |
+| NocoBase - SQL Injection | 🟠 high | CVE漏洞 | 通用 | 0.0237 | 4.5/5 |
+| Xhibiter NFT Marketplace 1.10.2 - SQL Injection | 🟠 high | 其他 | WordPress 站点 | - | 4.5/5 |
+| Xhibiter NFT Marketplace 1.10.2 - SQL Injection | 🟠 high | 其他 | WordPress 站点 | - | 4.5/5 |
+| Home Assistant - Installer Exposure | 🟠 high | 配置错误 | 通用 | - | 4/5 |
+| All in One SEO &lt;&#x3D; 5.0.3 - Unauthenticated  | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0049 | 3.5/5 |
+| All in One SEO &lt;&#x3D; 5.0.3 - Unauthenticated  | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0049 | 3.5/5 |
+| LearnPress &lt; 4.3.0 - Arbitrary Callback Executi | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0138 | 3.5/5 |
+| LearnPress &lt; 4.3.0 - Arbitrary Callback Executi | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0138 | 3.5/5 |
+| All in One SEO &lt;&#x3D; 5.0.3 - Unauthenticated  | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0049 | 3.5/5 |
+| Grafana Loki &lt; 3.6.4 - Path Traversal | 🟡 medium | CVE漏洞 | 通用 | 0.0040 | 3.5/5 |
+| JIRA in HTTPS mode - Open Redirect | 🟡 medium | 其他 | 通用 | - | 3/5 |
+| WordPress 6.3-6.3.1 Footnotes Block - Cross-Site S | 🟡 medium | 其他 | WordPress 站点 | - | 3/5 |
+| JIRA in HTTPS mode - Open Redirect | 🟡 medium | 其他 | 通用 | - | 3/5 |
+| WordPress 6.3-6.3.1 Footnotes Block - Cross-Site S | 🟡 medium | 其他 | WordPress 站点 | - | 3/5 |
+
+## 🛡️ 安全建议
+
+🚨 发现高风险漏洞，建议立即扫描相关资产
+🔍 关注新发布的 CVE 漏洞，及时更新补丁
+⚡ 检测到远程代码执行漏洞，优先处理
+
+## 🔧 扫描建议
+
+建议使用以下 Nuclei 命令进行扫描：
+
+```bash
+# 扫描高危漏洞
+nuclei -t http/cves/2026/CVE-2026-53998.yaml -t http/cves/2026/CVE-2026-77367.yaml -t http/cves/2025/CVE-2025-15403.yaml -t http/cves/2025/CVE-2025-1562.yaml -t http/cves/2026/CVE-2026-48907.yaml -t http/cves/2025/CVE-2025-15403.yaml -t http/cves/2025/CVE-2025-1562.yaml -t http/cves/2026/CVE-2026-48907.yaml -t http/cves/2026/CVE-2026-53998.yaml -t http/cves/2026/CVE-2026-77367.yaml -t http/cves/2026/CVE-2026-53998.yaml -t http/vulnerabilities/other/prest-sqli-auth-bypass.yaml -t http/vulnerabilities/other/prest-sqli-auth-bypass.yaml -t http/cves/2026/CVE-2026-41640.yaml -t http/cves/2026/CVE-2026-41641.yaml -t http/cves/2026/CVE-2026-41640.yaml -t http/cves/2026/CVE-2026-41641.yaml -t http/vulnerabilities/other/xhibiter-nft-sqli.yaml -t http/vulnerabilities/other/xhibiter-nft-sqli.yaml -t http/misconfiguration/installer/home-assistant-installer.yaml -u target-url
+
+# 扫描所有今日新增模板  
+nuclei -t http/cves/2026/CVE-2026-53998.yaml -t http/cves/2026/CVE-2026-77367.yaml -t http/cves/2025/CVE-2025-15403.yaml -t http/cves/2025/CVE-2025-1562.yaml -t http/cves/2026/CVE-2026-48907.yaml -t http/cves/2025/CVE-2025-15403.yaml -t http/cves/2025/CVE-2025-1562.yaml -t http/cves/2026/CVE-2026-48907.yaml -t http/cves/2026/CVE-2026-53998.yaml -t http/cves/2026/CVE-2026-77367.yaml -t http/cves/2026/CVE-2026-53998.yaml -t http/vulnerabilities/other/prest-sqli-auth-bypass.yaml -t http/vulnerabilities/other/prest-sqli-auth-bypass.yaml -t http/cves/2026/CVE-2026-41640.yaml -t http/cves/2026/CVE-2026-41641.yaml -t http/cves/2026/CVE-2026-41640.yaml -t http/cves/2026/CVE-2026-41641.yaml -t http/vulnerabilities/other/xhibiter-nft-sqli.yaml -t http/vulnerabilities/other/xhibiter-nft-sqli.yaml -t http/misconfiguration/installer/home-assistant-installer.yaml -t http/cves/2026/CVE-2026-109367.yaml -t http/cves/2026/CVE-2026-109367.yaml -t http/cves/2025/CVE-2025-11368.yaml -t http/cves/2025/CVE-2025-11368.yaml -t http/cves/2026/CVE-2026-109367.yaml -t http/cves/2026/CVE-2026-21726.yaml -t http/vulnerabilities/jira/jira-https-mode-open-redirect.yaml -t http/vulnerabilities/wordpress/wp-footnote-xss.yaml -t http/vulnerabilities/jira/jira-https-mode-open-redirect.yaml -t http/vulnerabilities/wordpress/wp-footnote-xss.yaml -u target-url
+```
+
+---
+
+*本报告基于 Nuclei 模板库自动生成，数据来源：[ProjectDiscovery/nuclei-templates](https://github.com/projectdiscovery/nuclei-templates)*
+
+*扫描建议仅供参考，请在授权环境下进行安全测试*
