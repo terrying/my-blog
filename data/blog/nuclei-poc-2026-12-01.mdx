@@ -1,0 +1,413 @@
+---
+title: 'Nuclei POC 精选分析 - 2026-12-01'
+date: '2026-12-01'
+tags: ['Nuclei', 'POC分析', '漏洞扫描', '威胁情报']
+draft: false
+summary: '从 19 个模板更新中精选分析 19 个高价值 POC，发现 13 个高风险漏洞'
+authors: ['default']
+category: 'security-intel'
+---
+
+# Nuclei POC 精选分析 - 2026-12-01
+
+## 📊 智能筛选概况
+
+- **发现变更**: 19 个模板更新
+- **精选分析**: 19 个高价值 POC  
+- **智能跳过**: 0 个低优先级模板
+- **高风险漏洞**: 13 个
+- **主要类别**: CVE漏洞(11), 其他(6), 技术识别(2)
+
+> 💡 **智能筛选说明**: 系统自动优先分析 CVE 漏洞、高危漏洞和新增模板，跳过低价值的技术识别类模板，确保高效利用 API 资源。
+
+### 严重程度分布
+
+- 🔴 **严重**: 7 个
+- 🟠 **高危**: 6 个
+- 🟡 **中危**: 4 个
+- ⚪ **信息**: 2 个
+
+## 🔍 重点漏洞分析
+
+
+### CyberPanel - Authentication Bypass
+
+- **漏洞ID**: `CVE-2026-41473`
+- **CVE**: `CVE-2026-41473` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00823 (percentile 0.58478) @ 2026-12-01
+
+**描述**: CyberPanel before 2.4.4 has an authentication bypass. Missing authentication checks in AI Scanner worker API endpoints let unauthenticated remote attackers write arbitrary data to the database.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-41473
+
+**参考链接**: 
+- [参考资料](https://itsrez.re/post/cyberpanel-rce)
+- [参考资料](https://github.com/usmannasir/cyberpanel/commit/8eb29181cb137baa4adb4bba5dce60f601d55a5f)
+- [参考资料](https://www.vulncheck.com/advisories/cyberpanel-unauthenticated-api-access-via-ai-scanner-endpoints)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-41473)
+
+---
+
+
+### MacCMS v10 &lt; 2026.1000.4054 - Account Takeover
+
+- **漏洞ID**: `CVE-2026-116214`
+- **CVE**: `CVE-2026-116214` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00664 (percentile 0.53005) @ 2026-12-01
+
+**描述**: MacCMS v10 before 2026.1000.4054 verifies a password-recovery code without binding it to the account being reset. `check_msg()` matches only the anonymous user id, timestamp, code, and message type; the `msg_to` recipient column is ignored. `findpass_reset()` then resolves the victim from the request&#x27;s `user_email`/`user_phone` and overwrites the password. An unauthenticated attacker can request a code for their own mailbox, read it, and submit it with a victim&#x27;s email/phone to take over the account.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-116214
+
+**参考链接**: 
+- [参考资料](https://github.com/zapstiko/CVE-2026-116214)
+- [参考资料](https://www.cve.org/CVERecord?id=CVE-2026-116214)
+- [参考资料](https://www.vulncheck.com/advisories/maccms-v10-before-2026.1000.4054-account-takeover-via-unbound-password-recovery-code)
+- [参考资料](https://github.com/maccmspro/maccms10/issues/30)
+- [参考资料](https://github.com/magicblack/maccms10/commit/27bb1b004b9931c93f46b65e9c0e531466e7e02a)
+
+---
+
+
+### StarNet FastX 3 - Remote Code Execution
+
+- **漏洞ID**: `fastx3-gritty-unauth-rce`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: Affected StarNet FastX 3 builds mount the gritty web terminal on a /gritty Socket.IO namespace with no authentication handler, so any client that joins the namespace receives accept and can send a terminal event that runs arbitrary commands as the FastX service account. The template completes the Engine.IO v3 polling handshake, joins /gritty, and matches on the accept event. It never sends a terminal event and runs no command.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+- [参考资料](https://github.com/cloudcmd/gritty)
+
+---
+
+
+### gritty Web Terminal - Unauthenticated Remote Code Execution
+
+- **漏洞ID**: `gritty-unauth-terminal`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: gritty&#x27;s gritty.listen() asks for credentials only when the embedding application passes an auth callback; without one, every client that joins the /gritty Socket.IO namespace receives accept and can start a terminal. gritty&#x27;s own CLI never passes one, and Cloud Commander&#x27;s callback accepts any credentials while its auth option is off, which is the default, so cloudcmd --terminal without --auth is exposed. The template tries Engine.IO v4 (gritty 6.0.0 and later, socket.io 3 and 4) and then Engine.IO v3 (gritty 1.x to 5.x, socket.io 1 and 2); each attempt joins /gritty, sends an auth event with empty credentials (which a server enforcing auth rejects), and matches on accept. It never sends a terminal event and runs no command. For an install under a URL prefix, scan the prefixed URL.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/cloudcmd/gritty)
+- [参考资料](https://github.com/coderaiser/cloudcmd)
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+
+---
+
+
+### MacCMS v10 &lt; 2026.1000.4054 - Account Takeover
+
+- **漏洞ID**: `CVE-2026-116214`
+- **CVE**: `CVE-2026-116214` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00664 (percentile 0.53005) @ 2026-12-01
+
+**描述**: MacCMS v10 before 2026.1000.4054 verifies a password-recovery code without binding it to the account being reset. `check_msg()` matches only the anonymous user id, timestamp, code, and message type; the `msg_to` recipient column is ignored. `findpass_reset()` then resolves the victim from the request&#x27;s `user_email`/`user_phone` and overwrites the password. An unauthenticated attacker can request a code for their own mailbox, read it, and submit it with a victim&#x27;s email/phone to take over the account.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-116214
+
+**参考链接**: 
+- [参考资料](https://github.com/zapstiko/CVE-2026-116214)
+- [参考资料](https://www.cve.org/CVERecord?id=CVE-2026-116214)
+- [参考资料](https://www.vulncheck.com/advisories/maccms-v10-before-2026.1000.4054-account-takeover-via-unbound-password-recovery-code)
+- [参考资料](https://github.com/maccmspro/maccms10/issues/30)
+- [参考资料](https://github.com/magicblack/maccms10/commit/27bb1b004b9931c93f46b65e9c0e531466e7e02a)
+
+---
+
+
+### StarNet FastX 3 - Remote Code Execution
+
+- **漏洞ID**: `fastx3-gritty-unauth-rce`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: Affected StarNet FastX 3 builds mount the gritty web terminal on a /gritty Socket.IO namespace with no authentication handler, so any client that joins the namespace receives accept and can send a terminal event that runs arbitrary commands as the FastX service account. The template completes the Engine.IO v3 polling handshake, joins /gritty, and matches on the accept event. It never sends a terminal event and runs no command.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+- [参考资料](https://github.com/cloudcmd/gritty)
+
+---
+
+
+### gritty Web Terminal - Unauthenticated Remote Code Execution
+
+- **漏洞ID**: `gritty-unauth-terminal`
+- **CVE**: -
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: gritty&#x27;s gritty.listen() asks for credentials only when the embedding application passes an auth callback; without one, every client that joins the /gritty Socket.IO namespace receives accept and can start a terminal. gritty&#x27;s own CLI never passes one, and Cloud Commander&#x27;s callback accepts any credentials while its auth option is off, which is the default, so cloudcmd --terminal without --auth is exposed. The template tries Engine.IO v4 (gritty 6.0.0 and later, socket.io 3 and 4) and then Engine.IO v3 (gritty 1.x to 5.x, socket.io 1 and 2); each attempt joins /gritty, sends an auth event with empty credentials (which a server enforcing auth rejects), and matches on accept. It never sends a terminal event and runs no command. For an install under a URL prefix, scan the prefixed URL.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/cloudcmd/gritty)
+- [参考资料](https://github.com/coderaiser/cloudcmd)
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+
+---
+
+
+### StarNet FastX 3 - Arbitrary File Read
+
+- **漏洞ID**: `CVE-2025-57618`
+- **CVE**: `CVE-2025-57618` (2025)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00716 (percentile 0.54979) @ 2026-12-01
+
+**描述**: StarNet FastX 3 serves /error/assets/:myfile by passing the route parameter to path.resolve without validation, so an unauthenticated client can read any file the FastX service account can read, including the key used to sign session JWTs. NVD lists FastX 3 through 3.3.67 as affected; 3.3.71 is the fixed release.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-57618
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-57618)
+- [参考资料](https://gitlab.com/daniele_m/cve-list/-/blob/main/README.md)
+- [参考资料](https://www.starnet.com/help/fastx3-3-server-release-notes/)
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+
+---
+
+
+### Zonify &lt;&#x3D; 1.0.4 - Stored API Key Disclosure
+
+- **漏洞ID**: `CVE-2026-87842`
+- **CVE**: `CVE-2026-87842` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.00288 (percentile 0.23006) @ 2026-12-01
+
+**描述**: Zonify &lt;&#x3D; 1.0.4 contains a sensitive information disclosure caused by the zonify_installation AJAX action being registered for unauthenticated users, letting unauthenticated attackers retrieve the stored Zonify API key.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-87842
+
+**参考链接**: 
+- [参考资料](https://wpscan.com/vulnerability/fb0cafdc-d1d5-4cad-852e-b0d569ae4469/)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-87842)
+
+---
+
+
+### StarNet FastX 3 - Arbitrary File Read
+
+- **漏洞ID**: `CVE-2025-57618`
+- **CVE**: `CVE-2025-57618` (2025)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00716 (percentile 0.54979) @ 2026-12-01
+
+**描述**: StarNet FastX 3 serves /error/assets/:myfile by passing the route parameter to path.resolve without validation, so an unauthenticated client can read any file the FastX service account can read, including the key used to sign session JWTs. NVD lists FastX 3 through 3.3.67 as affected; 3.3.71 is the fixed release.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2025-57618
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2025-57618)
+- [参考资料](https://gitlab.com/daniele_m/cve-list/-/blob/main/README.md)
+- [参考资料](https://www.starnet.com/help/fastx3-3-server-release-notes/)
+- [参考资料](https://github.com/bandrel/fastx32shell)
+- [参考资料](https://fastx32shell.com)
+
+---
+
+
+### Zonify &lt;&#x3D; 1.0.4 - Stored API Key Disclosure
+
+- **漏洞ID**: `CVE-2026-87842`
+- **CVE**: `CVE-2026-87842` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: WordPress 站点
+- **预估影响**: 数千万个
+- **EPSS**: 0.00288 (percentile 0.23006) @ 2026-12-01
+
+**描述**: Zonify &lt;&#x3D; 1.0.4 contains a sensitive information disclosure caused by the zonify_installation AJAX action being registered for unauthenticated users, letting unauthenticated attackers retrieve the stored Zonify API key.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-87842
+
+**参考链接**: 
+- [参考资料](https://wpscan.com/vulnerability/fb0cafdc-d1d5-4cad-852e-b0d569ae4469/)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-87842)
+
+---
+
+
+### One API - Default Login
+
+- **漏洞ID**: `one-api-default-login`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 高风险 (4/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: One API creates the root user root with the password 123456 on first start when the user table is empty, and the password remains valid until it is changed. An attacker who logs in with these credentials gets the root role and can read and change the upstream LLM provider channels and their API keys, issue tokens and redemption codes with unlimited quota, and manage users and system options.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/README.en.md)
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/model/main.go)
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/controller/user.go)
+
+---
+
+
+### One API - Default Login
+
+- **漏洞ID**: `one-api-default-login`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 高风险 (4/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: One API creates the root user root with the password 123456 on first start when the user table is empty, and the password remains valid until it is changed. An attacker who logs in with these credentials gets the root role and can read and change the upstream LLM provider channels and their API keys, issue tokens and redemption codes with unlimited quota, and manage users and system options.
+
+
+**攻击向量**: 网络扫描
+
+
+
+**参考链接**: 
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/README.en.md)
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/model/main.go)
+- [参考资料](https://github.com/songquanpeng/one-api/blob/v0.6.10/controller/user.go)
+
+---
+
+
+## 📋 完整模板列表
+
+| 模板名称 | 严重程度 | 类别 | 影响资产 | EPSS | 风险评分 |
+|---------|---------|------|---------|------|---------|
+| CyberPanel - Authentication Bypass | 🔴 critical | CVE漏洞 | 通用 | 0.0082 | 5/5 |
+| MacCMS v10 &lt; 2026.1000.4054 - Account Takeover | 🔴 critical | CVE漏洞 | 通用 | 0.0066 | 5/5 |
+| StarNet FastX 3 - Remote Code Execution | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| gritty Web Terminal - Unauthenticated Remote Code  | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| MacCMS v10 &lt; 2026.1000.4054 - Account Takeover | 🔴 critical | CVE漏洞 | 通用 | 0.0066 | 5/5 |
+| StarNet FastX 3 - Remote Code Execution | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| gritty Web Terminal - Unauthenticated Remote Code  | 🔴 critical | 其他 | 通用 | - | 5/5 |
+| StarNet FastX 3 - Arbitrary File Read | 🟠 high | CVE漏洞 | 通用 | 0.0072 | 4.5/5 |
+| Zonify &lt;&#x3D; 1.0.4 - Stored API Key Disclosur | 🟠 high | CVE漏洞 | WordPress 站点 | 0.0029 | 4.5/5 |
+| StarNet FastX 3 - Arbitrary File Read | 🟠 high | CVE漏洞 | 通用 | 0.0072 | 4.5/5 |
+| Zonify &lt;&#x3D; 1.0.4 - Stored API Key Disclosur | 🟠 high | CVE漏洞 | WordPress 站点 | 0.0029 | 4.5/5 |
+| One API - Default Login | 🟠 high | 其他 | 通用 | - | 4/5 |
+| One API - Default Login | 🟠 high | 其他 | 通用 | - | 4/5 |
+| Security For WooCommerce &lt;&#x3D; 1.0.16 - Admin | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0032 | 3.5/5 |
+| LearnPress &lt;&#x3D; 4.4.13 - In-App Purchase Rec | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0024 | 3.5/5 |
+| Security For WooCommerce &lt;&#x3D; 1.0.16 - Admin | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0032 | 3.5/5 |
+| LearnPress &lt;&#x3D; 4.4.13 - In-App Purchase Rec | 🟡 medium | CVE漏洞 | WordPress 站点 | 0.0024 | 3.5/5 |
+| StarNet FastX - Detect | ⚪ info | 技术识别 | 通用 | - | 1/5 |
+| StarNet FastX - Detect | ⚪ info | 技术识别 | 通用 | - | 1/5 |
+
+## 🛡️ 安全建议
+
+🚨 发现高风险漏洞，建议立即扫描相关资产
+🔍 关注新发布的 CVE 漏洞，及时更新补丁
+⚡ 检测到远程代码执行漏洞，优先处理
+
+## 🔧 扫描建议
+
+建议使用以下 Nuclei 命令进行扫描：
+
+```bash
+# 扫描高危漏洞
+nuclei -t http/cves/2026/CVE-2026-41473.yaml -t http/cves/2026/CVE-2026-116214.yaml -t http/vulnerabilities/other/fastx3-gritty-unauth-rce.yaml -t http/vulnerabilities/other/gritty-unauth-terminal.yaml -t http/cves/2026/CVE-2026-116214.yaml -t http/vulnerabilities/other/fastx3-gritty-unauth-rce.yaml -t http/vulnerabilities/other/gritty-unauth-terminal.yaml -t http/cves/2025/CVE-2025-57618.yaml -t http/cves/2026/CVE-2026-87842.yaml -t http/cves/2025/CVE-2025-57618.yaml -t http/cves/2026/CVE-2026-87842.yaml -t http/default-logins/one-api/one-api-default-login.yaml -t http/default-logins/one-api/one-api-default-login.yaml -u target-url
+
+# 扫描所有今日新增模板  
+nuclei -t http/cves/2026/CVE-2026-41473.yaml -t http/cves/2026/CVE-2026-116214.yaml -t http/vulnerabilities/other/fastx3-gritty-unauth-rce.yaml -t http/vulnerabilities/other/gritty-unauth-terminal.yaml -t http/cves/2026/CVE-2026-116214.yaml -t http/vulnerabilities/other/fastx3-gritty-unauth-rce.yaml -t http/vulnerabilities/other/gritty-unauth-terminal.yaml -t http/cves/2025/CVE-2025-57618.yaml -t http/cves/2026/CVE-2026-87842.yaml -t http/cves/2025/CVE-2025-57618.yaml -t http/cves/2026/CVE-2026-87842.yaml -t http/default-logins/one-api/one-api-default-login.yaml -t http/default-logins/one-api/one-api-default-login.yaml -t http/cves/2026/CVE-2026-123704.yaml -t http/cves/2026/CVE-2026-129020.yaml -t http/cves/2026/CVE-2026-123704.yaml -t http/cves/2026/CVE-2026-129020.yaml -t http/technologies/starnet-fastx-detect.yaml -t http/technologies/starnet-fastx-detect.yaml -u target-url
+```
+
+---
+
+*本报告基于 Nuclei 模板库自动生成，数据来源：[ProjectDiscovery/nuclei-templates](https://github.com/projectdiscovery/nuclei-templates)*
+
+*扫描建议仅供参考，请在授权环境下进行安全测试*
