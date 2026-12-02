@@ -1,0 +1,333 @@
+---
+title: 'Nuclei POC 精选分析 - 2026-12-02'
+date: '2026-12-02'
+tags: ['Nuclei', 'POC分析', '漏洞扫描', '威胁情报']
+draft: false
+summary: '从 22 个模板更新中精选分析 20 个高价值 POC，发现 10 个高风险漏洞'
+authors: ['default']
+category: 'security-intel'
+---
+
+# Nuclei POC 精选分析 - 2026-12-02
+
+## 📊 智能筛选概况
+
+- **发现变更**: 22 个模板更新
+- **精选分析**: 20 个高价值 POC  
+- **智能跳过**: 2 个低优先级模板
+- **高风险漏洞**: 10 个
+- **主要类别**: CVE漏洞(8), 信息泄露(2), 其他(8), 技术识别(2)
+
+> 💡 **智能筛选说明**: 系统自动优先分析 CVE 漏洞、高危漏洞和新增模板，跳过低价值的技术识别类模板，确保高效利用 API 资源。
+
+### 严重程度分布
+
+- 🔴 **严重**: 4 个
+- 🟠 **高危**: 6 个
+- 🟡 **中危**: 2 个
+- ⚪ **unknown**: 2 个
+- ⚪ **信息**: 6 个
+
+## 🔍 重点漏洞分析
+
+
+### Rucio - Authentication Bypass via SSH Challenge Token
+
+- **漏洞ID**: `CVE-2026-100397`
+- **CVE**: `CVE-2026-100397` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00981 (percentile 0.63308) @ 2026-12-02
+
+**描述**: Rucio versions prior to 35.9.1, 38.6.1, 40.4.2, and 41.1.1 store SSH challenge tokens in the authentication tokens table and accept them in validate_auth_token. Because GET /auth/ssh_challenge_token issues a short-lived challenge token for any existing account supplied in the X-Rucio-Account header without authentication, remote unauthenticated attackers can request a challenge token for an administrative account such as root and present it in X-Rucio-Auth-Token to impersonate that account.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-100397
+
+**参考链接**: 
+- [参考资料](https://github.com/rucio/rucio/security/advisories/GHSA-x585-4vv8-2mh2)
+- [参考资料](https://github.com/rucio/rucio/commit/f5db3546d9c0de4642dc9aa52e6a6e447911d680)
+- [参考资料](https://github.com/rucio/rucio/releases/tag/41.1.1)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-100397)
+
+---
+
+
+### Rucio - Authentication Bypass via SSH Challenge Token
+
+- **漏洞ID**: `CVE-2026-100397`
+- **CVE**: `CVE-2026-100397` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00981 (percentile 0.63308) @ 2026-12-02
+
+**描述**: Rucio versions prior to 35.9.1, 38.6.1, 40.4.2, and 41.1.1 store SSH challenge tokens in the authentication tokens table and accept them in validate_auth_token. Because GET /auth/ssh_challenge_token issues a short-lived challenge token for any existing account supplied in the X-Rucio-Account header without authentication, remote unauthenticated attackers can request a challenge token for an administrative account such as root and present it in X-Rucio-Auth-Token to impersonate that account.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-100397
+
+**参考链接**: 
+- [参考资料](https://github.com/rucio/rucio/security/advisories/GHSA-x585-4vv8-2mh2)
+- [参考资料](https://github.com/rucio/rucio/commit/f5db3546d9c0de4642dc9aa52e6a6e447911d680)
+- [参考资料](https://github.com/rucio/rucio/releases/tag/41.1.1)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-100397)
+
+---
+
+
+### Kestra &lt;&#x3D; 1.3.20 - Remote Code Execution
+
+- **漏洞ID**: `CVE-2026-53576`
+- **CVE**: `CVE-2026-53576` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.03189 (percentile 0.88444) @ 2026-12-02
+
+**描述**: Kestra &lt;&#x3D; 1.3.20 contains an authentication bypass caused by misclassification of /configs endpoint in REST API filter, letting unauthenticated attackers create and execute root-level tasks, exploit requires unauthenticated access to /configs endpoint.
+NOTE: this vulnerability is also tracked as CVE-2026-49869 (GHSA-5vc5-wxxq-3fjx), which is listed in the CISA KEV catalog.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-53576
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-53576)
+- [参考资料](https://github.com/kestra-io/kestra/security/advisories/GHSA-2q47-568g-9h4f)
+- [参考资料](https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-49869)
+
+---
+
+
+### Kestra &lt;&#x3D; 1.3.20 - Remote Code Execution
+
+- **漏洞ID**: `CVE-2026-53576`
+- **CVE**: `CVE-2026-53576` (2026)
+- **严重程度**: 🔴 CRITICAL
+- **风险等级**: 极高风险 (5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.03189 (percentile 0.88444) @ 2026-12-02
+
+**描述**: Kestra &lt;&#x3D; 1.3.20 contains an authentication bypass caused by misclassification of /configs endpoint in REST API filter, letting unauthenticated attackers create and execute root-level tasks, exploit requires unauthenticated access to /configs endpoint.
+NOTE: this vulnerability is also tracked as CVE-2026-49869 (GHSA-5vc5-wxxq-3fjx), which is listed in the CISA KEV catalog.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-53576
+
+**参考链接**: 
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-53576)
+- [参考资料](https://github.com/kestra-io/kestra/security/advisories/GHSA-2q47-568g-9h4f)
+- [参考资料](https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-49869)
+
+---
+
+
+### Dagu &lt; 2.2.4 - Authentication Bypass
+
+- **漏洞ID**: `CVE-2026-31882`
+- **CVE**: `CVE-2026-31882` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00884 (percentile 0.60319) @ 2026-12-02
+
+**描述**: Dagu before 2.2.4 contains an authentication bypass caused by the Server-Sent Events API not enforcing Basic authentication, letting unauthenticated attackers subscribe to the /api/v1/events streams.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-31882
+
+**参考链接**: 
+- [参考资料](https://github.com/dagu-org/dagu/security/advisories/GHSA-9wmw-9wph-2vwp)
+- [参考资料](https://github.com/dagu-org/dagu/commit/064616c9b80c04824c1c7c357308f77f3f24d775)
+- [参考资料](https://github.com/dagu-org/dagu/pull/1752)
+- [参考资料](https://github.com/dagu-org/dagu/releases/tag/v2.2.4)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-31882)
+
+---
+
+
+### LiteLLM &lt; 1.84.0 - MCP Authentication Bypass
+
+- **漏洞ID**: `CVE-2026-59822`
+- **CVE**: `CVE-2026-59822` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.0109 (percentile 0.66389) @ 2026-12-02
+
+**描述**: LiteLLM before 1.84.0 exposes the Model Context Protocol (MCP) Streamable HTTP endpoint at /mcp/ behind an authentication handler that falls back to an anonymous session. In MCPRequestHandler.process_mcp_request(), when a request carries an Authorization header but no x-litellm-api-key header, a failed LiteLLM key validation that surfaces as a 401 or 403 is swallowed and replaced with an empty UserAPIKeyAuth() object. A remote unauthenticated attacker can therefore present any fabricated bearer token and establish an authenticated MCP session.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-59822
+
+**参考链接**: 
+- [参考资料](https://github.com/BerriAI/litellm/security/advisories/GHSA-7488-6r32-c95q)
+- [参考资料](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-59822)
+
+---
+
+
+### Dagu &lt; 2.2.4 - Authentication Bypass
+
+- **漏洞ID**: `CVE-2026-31882`
+- **CVE**: `CVE-2026-31882` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.00884 (percentile 0.60319) @ 2026-12-02
+
+**描述**: Dagu before 2.2.4 contains an authentication bypass caused by the Server-Sent Events API not enforcing Basic authentication, letting unauthenticated attackers subscribe to the /api/v1/events streams.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-31882
+
+**参考链接**: 
+- [参考资料](https://github.com/dagu-org/dagu/security/advisories/GHSA-9wmw-9wph-2vwp)
+- [参考资料](https://github.com/dagu-org/dagu/commit/064616c9b80c04824c1c7c357308f77f3f24d775)
+- [参考资料](https://github.com/dagu-org/dagu/pull/1752)
+- [参考资料](https://github.com/dagu-org/dagu/releases/tag/v2.2.4)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-31882)
+
+---
+
+
+### LiteLLM &lt; 1.84.0 - MCP Authentication Bypass
+
+- **漏洞ID**: `CVE-2026-59822`
+- **CVE**: `CVE-2026-59822` (2026)
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 极高风险 (4.5/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+- **EPSS**: 0.0109 (percentile 0.66389) @ 2026-12-02
+
+**描述**: LiteLLM before 1.84.0 exposes the Model Context Protocol (MCP) Streamable HTTP endpoint at /mcp/ behind an authentication handler that falls back to an anonymous session. In MCPRequestHandler.process_mcp_request(), when a request carries an Authorization header but no x-litellm-api-key header, a failed LiteLLM key validation that surfaces as a 401 or 403 is swallowed and replaced with an empty UserAPIKeyAuth() object. A remote unauthenticated attacker can therefore present any fabricated bearer token and establish an authenticated MCP session.
+
+
+**攻击向量**: 网络扫描
+
+**CVE编号**: CVE-2026-59822
+
+**参考链接**: 
+- [参考资料](https://github.com/BerriAI/litellm/security/advisories/GHSA-7488-6r32-c95q)
+- [参考资料](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)
+- [参考资料](https://nvd.nist.gov/vuln/detail/CVE-2026-59822)
+
+---
+
+
+### Bitbucket OAuth Credentials Exposure
+
+- **漏洞ID**: `bitbucket-oauth-exposure`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 高风险 (4/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: Detects exposed auth.json files containing Bitbucket OAuth credentials
+
+**攻击向量**: 网络扫描
+
+
+
+
+
+---
+
+
+### Bitbucket OAuth Credentials Exposure
+
+- **漏洞ID**: `bitbucket-oauth-exposure`
+- **CVE**: -
+- **严重程度**: 🟠 HIGH
+- **风险等级**: 高风险 (4/5)
+- **影响资产**: 未知
+- **预估影响**: 数千个
+
+
+**描述**: Detects exposed auth.json files containing Bitbucket OAuth credentials
+
+**攻击向量**: 网络扫描
+
+
+
+
+
+---
+
+
+## 📋 完整模板列表
+
+| 模板名称 | 严重程度 | 类别 | 影响资产 | EPSS | 风险评分 |
+|---------|---------|------|---------|------|---------|
+| Rucio - Authentication Bypass via SSH Challenge To | 🔴 critical | CVE漏洞 | 通用 | 0.0098 | 5/5 |
+| Rucio - Authentication Bypass via SSH Challenge To | 🔴 critical | CVE漏洞 | 通用 | 0.0098 | 5/5 |
+| Kestra &lt;&#x3D; 1.3.20 - Remote Code Execution | 🔴 critical | CVE漏洞 | 通用 | 0.0319 | 5/5 |
+| Kestra &lt;&#x3D; 1.3.20 - Remote Code Execution | 🔴 critical | CVE漏洞 | 通用 | 0.0319 | 5/5 |
+| Dagu &lt; 2.2.4 - Authentication Bypass | 🟠 high | CVE漏洞 | 通用 | 0.0088 | 4.5/5 |
+| LiteLLM &lt; 1.84.0 - MCP Authentication Bypass | 🟠 high | CVE漏洞 | 通用 | 0.0109 | 4.5/5 |
+| Dagu &lt; 2.2.4 - Authentication Bypass | 🟠 high | CVE漏洞 | 通用 | 0.0088 | 4.5/5 |
+| LiteLLM &lt; 1.84.0 - MCP Authentication Bypass | 🟠 high | CVE漏洞 | 通用 | 0.0109 | 4.5/5 |
+| Bitbucket OAuth Credentials Exposure | 🟠 high | 信息泄露 | 通用 | - | 4/5 |
+| Bitbucket OAuth Credentials Exposure | 🟠 high | 信息泄露 | 通用 | - | 4/5 |
+| Open Redirect Detection | 🟡 medium | 其他 | 通用 | - | 3/5 |
+| Open Redirect Detection | 🟡 medium | 其他 | 通用 | - | 3/5 |
+| Shiro &lt;&#x3D; 1.2.4 Deserialization Detection | undefined unknown | 其他 | Apache 服务器 | - | 1/5 |
+| Shiro &lt;&#x3D; 1.2.4 Deserialization Detection | undefined unknown | 其他 | Apache 服务器 | - | 1/5 |
+| Pterodactyl Wings - Detect | ⚪ info | 技术识别 | 通用 | - | 1/5 |
+| K3s Kubernetes - Detect | ⚪ info | 其他 | Kubernetes 集群 | - | 1/5 |
+| Traefik Default Certificate - Detect | ⚪ info | 其他 | 通用 | - | 1/5 |
+| Pterodactyl Wings - Detect | ⚪ info | 技术识别 | 通用 | - | 1/5 |
+| K3s Kubernetes - Detect | ⚪ info | 其他 | Kubernetes 集群 | - | 1/5 |
+| Traefik Default Certificate - Detect | ⚪ info | 其他 | 通用 | - | 1/5 |
+
+## 🛡️ 安全建议
+
+🚨 发现高风险漏洞，建议立即扫描相关资产
+🔍 关注新发布的 CVE 漏洞，及时更新补丁
+⚡ 检测到远程代码执行漏洞，优先处理
+
+## 🔧 扫描建议
+
+建议使用以下 Nuclei 命令进行扫描：
+
+```bash
+# 扫描高危漏洞
+nuclei -t http/cves/2026/CVE-2026-100397.yaml -t http/cves/2026/CVE-2026-100397.yaml -t http/cves/2026/CVE-2026-53576.yaml -t http/cves/2026/CVE-2026-53576.yaml -t http/cves/2026/CVE-2026-31882.yaml -t http/cves/2026/CVE-2026-59822.yaml -t http/cves/2026/CVE-2026-31882.yaml -t http/cves/2026/CVE-2026-59822.yaml -t http/exposures/files/bitbucket-oauth-exposure.yaml -t http/exposures/files/bitbucket-oauth-exposure.yaml -u target-url
+
+# 扫描所有今日新增模板  
+nuclei -t http/cves/2026/CVE-2026-100397.yaml -t http/cves/2026/CVE-2026-100397.yaml -t http/cves/2026/CVE-2026-53576.yaml -t http/cves/2026/CVE-2026-53576.yaml -t http/cves/2026/CVE-2026-31882.yaml -t http/cves/2026/CVE-2026-59822.yaml -t http/cves/2026/CVE-2026-31882.yaml -t http/cves/2026/CVE-2026-59822.yaml -t http/exposures/files/bitbucket-oauth-exposure.yaml -t http/exposures/files/bitbucket-oauth-exposure.yaml -t dast/vulnerabilities/redirect/open-redirect.yaml -t dast/vulnerabilities/redirect/open-redirect.yaml -t http/vulnerabilities/apache/shiro/shiro-deserialization-detection.yaml -t http/vulnerabilities/apache/shiro/shiro-deserialization-detection.yaml -t http/technologies/pterodactyl-wings-detect.yaml -t ssl/k3s-certificate-detect.yaml -t ssl/traefik-default-certificate.yaml -t http/technologies/pterodactyl-wings-detect.yaml -t ssl/k3s-certificate-detect.yaml -t ssl/traefik-default-certificate.yaml -u target-url
+```
+
+---
+
+*本报告基于 Nuclei 模板库自动生成，数据来源：[ProjectDiscovery/nuclei-templates](https://github.com/projectdiscovery/nuclei-templates)*
+
+*扫描建议仅供参考，请在授权环境下进行安全测试*
